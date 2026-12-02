@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calendario de adviento 2026</title>
+<link rel="icon" type="image/png" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Space+Mono&display=swap">
 <style>
 :root{--ink:#4f2d6b;--door:#a98ab8;--dark:#5b3a73;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -35,6 +36,8 @@ h1 small{display:block;font-size:36px}
 #modal.on{display:flex}
 .env{position:relative;width:min(380px,94vw);aspect-ratio:640/583}
 .env img{width:100%;height:100%;display:block}
+.env.pic{aspect-ratio:auto}
+.env.pic img{height:auto;max-height:85vh;object-fit:contain}
 .card{position:absolute;left:24.5%;right:8.5%;top:44%;bottom:9.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 8px}
 .card .d{font:14px 'Space Mono',monospace}
 .card .t{font-weight:700;font-size:clamp(17px,5.6vw,23px);line-height:1.08;margin:5px 0 8px}
@@ -58,7 +61,7 @@ h1 small{display:block;font-size:36px}
 /* ====== EDITA AQUÍ: premio y enlace de cada día ====== */
 const YEAR = 2026, MONTH = 12;
 const REWARDS = {
-  1: { title: "Photocard fanmade a elegir", url: "" },
+  1: { title: "Photocard fanmade a elegir", url: "", img: "dia1.png" },   // img (opcional): imagen que se muestra al abrir ese día
   2: { title: "Premio del día 2", url: "" },
   3: { title: "Premio del día 3", url: "" },
   4: { title: "Premio del día 4", url: "" },
@@ -130,6 +133,7 @@ loadState(); clock();
 const toast = document.getElementById("toast"); let tt;
 function say(m) { toast.textContent = m; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 2200); }
 const modal = document.getElementById("modal"), cd = document.getElementById("countdown");
+const env = modal.querySelector(".env"), envImg = env.querySelector("img"), envCard = env.querySelector(".card"), ENV_SRC = envImg.getAttribute("src");
 
 function render() {
   const nx = nextDoor(), ready = nx !== undefined && remaining() === 0;
@@ -158,6 +162,10 @@ function openDoor(n) {
   document.getElementById("mTitle").textContent = r.title;
   const a = document.getElementById("mLink");
   if (r.url) { a.href = r.url; a.hidden = false; } else a.hidden = true;
+  const pic = !!r.img;                      // si el día tiene imagen propia, reemplaza el sobre y el texto
+  env.classList.toggle("pic", pic);
+  envImg.src = pic ? r.img : ENV_SRC; envImg.alt = pic ? r.title : "";
+  envCard.style.display = pic ? "none" : "";
   modal.classList.add("on");
   if (!isOpened(n)) {                       // primera apertura: registra fecha y hora exactas
     const t = clock();
