@@ -62,12 +62,12 @@ h1 small{display:block;font-size:36px}
 const YEAR = 2026, MONTH = 12;
 const REWARDS = {
   1: { title: "Photocard fanmade a elegir", url: "", img: "dia1.png" },   // img (opcional): imagen que se muestra al abrir ese día
-  2: { title: "Premio del día 2", url: "" },
-  3: { title: "Premio del día 3", url: "" },
-  4: { title: "Premio del día 4", url: "" },
-  5: { title: "Premio del día 5", url: "" },
-  6: { title: "Premio del día 6", url: "" },
-  7: { title: "Premio del día 7", url: "" }
+  2: { title: "Premio del día 2", url: "", img: "dia2.png" },
+  3: { title: "Premio del día 3", url: "", img: "dia3.png" },
+  4: { title: "Premio del día 4", url: "", img: "dia4.png" },
+  5: { title: "Premio del día 5", url: "", img: "dia5.png" },
+  6: { title: "Premio del día 6", url: "", img: "dia6.png" },
+  7: { title: "Premio del día 7", url: "", img: "dia7.png" }
 };
 /* Las puertas se abren de una en una, con 24 h de espera entre cada una (no dependen de la fecha).
    Para reiniciar el progreso en pruebas: localStorage.removeItem("adv-state-v2") en la consola */
@@ -100,7 +100,7 @@ rows.forEach(([y, h, cols]) => cols.forEach((c, i) => {
   if (c === "w") win(X[i], y, h); else if (c) door(c, X[i], y, h);
 }));
 
-const WAIT = 24 * 60 * 60 * 1000, KEY = "adv-state-v2";   // 24 h = 86 400 s exactos
+const WAIT = 2 * 60 * 1000, KEY = "adv-state-v2";   // PRUEBA: 2 minutos. Para producción: 24 * 60 * 60 * 1000 (24 h = 86 400 s)
 const ORDER = Object.keys(doors).map(Number).sort((a, b) => a - b);
 // opened: {día: marca de tiempo de apertura} · last: última apertura · maxSeen: reloj más alto visto (anti-trampas)
 let state = { opened: {}, last: null, maxSeen: 0 }, persisted = 0;
