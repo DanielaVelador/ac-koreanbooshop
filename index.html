@@ -102,7 +102,7 @@ rows.forEach(([y, h, cols]) => cols.forEach((c, i) => {
   if (c === "w") win(X[i], y, h); else if (c) door(c, X[i], y, h);
 }));
 
-const WAIT = 1 * 60 * 1000, KEY = "adv-state-v2";   // PRUEBA: 2 minutos. Para producción: 24 * 60 * 60 * 1000 (24 h = 86 400 s)
+const WAIT = 24 * 60 * 60 * 1000, KEY = "adv-state-v2";   // PRUEBA: 2 minutos. Para producción: 24 * 60 * 60 * 1000 (24 h = 86 400 s)
 const ORDER = Object.keys(doors).map(Number).sort((a, b) => a - b);
 // opened: {día: marca de tiempo de apertura} · last: última apertura · maxSeen: reloj más alto visto (anti-trampas)
 let state = { opened: {}, last: null, maxSeen: 0 }, persisted = 0;
